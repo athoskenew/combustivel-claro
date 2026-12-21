@@ -243,5 +243,13 @@
     });
   }
 
+  var presetBtns = document.querySelectorAll('.preset-btn[data-dist]');
+  presetBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      inputs.dist.value = b.getAttribute('data-dist') || '';
+      render();
+    });
+  });
+
   render();
 })();

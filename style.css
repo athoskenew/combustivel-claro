@@ -379,7 +379,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   gap: 12px;
 }
 @media (min-width: 680px) {
-  .guides-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .guides-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .guide-card {
   display: flex;
@@ -564,4 +564,46 @@ footer {
 .footer__links a:hover {
   color: var(--ct-fg, #0F172A);
   background: var(--ct-neutral-bg, #F1F5F9);
+}
+
+/* Atalhos rápidos de distância (P2) */
+.preset-wrap {
+  margin-top: 10px;
+  display: grid;
+  gap: 6px;
+}
+.preset-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ct-fg-muted, #475569);
+}
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.preset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 72px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ct-border-strong, #CBD5E1);
+  background: var(--ct-surface-2, #F8FAFC);
+  color: var(--ct-fg, #0F172A);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.preset-btn:hover { background: var(--ct-neutral-bg, #F1F5F9); }
+.steps-list {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  color: var(--ct-fg-body, #334155);
 }
