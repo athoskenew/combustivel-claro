@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combustível Claro — Comparar etanol ou gasolina e gasto de viagem</title>
+  <meta name="description" content="Compare etanol e gasolina pelo consumo real do seu veículo, veja o custo por km e por 100 km e estime os litros e o gasto de uma viagem.">
+  <link rel="canonical" href="https://combustivel.191-252-92-53.sslip.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Combustível Claro — Comparar etanol ou gasolina e gasto de viagem">
+  <meta property="og:description" content="Informe o preço por litro e o consumo real do seu carro para comparar etanol e gasolina e estimar o gasto de uma viagem.">
+  <meta property="og:url" content="https://combustivel.191-252-92-53.sslip.io/">
+  <link rel="stylesheet" href="/cetrel/tokens.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Combustível Claro",
+    "url": "https://combustivel.191-252-92-53.sslip.io/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "pt-BR",
+    "description": "Comparador de etanol e gasolina pelo consumo real do veículo e estimador de custo por quilômetro e de viagem, 100% no navegador.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="/"><span class="brand__dot" aria-hidden="true"></span>Combustível Claro</a>
+      <div class="topbar__actions">
+        <a class="nav-link" href="#guias">Guias</a>
+        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1>Combustível Claro</h1>
+      <p>Compare etanol e gasolina pelo consumo real do seu carro e estime o gasto da viagem.</p>
+    </div>
+
+    <section id="calculadora" class="app-grid" aria-label="Calculadora de combustível">
+      <div class="card">
+        <div class="fuel-grid">
+          <div class="fuel-col">
+            <h2 class="fuel-col__title">Gasolina</h2>
+            <div class="field">
+              <label for="gas-preco">Preço (R$/L)</label>
+              <input id="gas-preco" type="text" inputmode="decimal" autocomplete="off" value="6,00" aria-describedby="err-gas-preco">
+              <div id="err-gas-preco" class="field-error" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="gas-cons">Consumo (km/L)</label>
+              <input id="gas-cons" type="text" inputmode="decimal" autocomplete="off" value="11" aria-describedby="err-gas-cons">
+              <div id="err-gas-cons" class="field-error" role="alert"></div>
+            </div>
+          </div>
+
+          <div class="fuel-col">
+            <h2 class="fuel-col__title">Etanol</h2>
+            <div class="field">
+              <label for="et-preco">Preço (R$/L)</label>
+              <input id="et-preco" type="text" inputmode="decimal" autocomplete="off" value="4,20" aria-describedby="err-et-preco">
+              <div id="err-et-preco" class="field-error" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="et-cons">Consumo (km/L)</label>
+              <input id="et-cons" type="text" inputmode="decimal" autocomplete="off" value="8" aria-describedby="err-et-cons">
+              <div id="err-et-cons" class="field-error" role="alert"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dist-row">
+          <div class="field">
+            <label for="viagem-dist">Distância total da viagem (km)</label>
+            <input id="viagem-dist" type="text" inputmode="decimal" autocomplete="off" value="180" aria-describedby="hint-dist err-viagem-dist">
+            <p id="hint-dist" class="field-hint">Para ida e volta, informe a soma dos dois trechos sem ponto de milhar (ex.: 480).</p>
+            <div id="err-viagem-dist" class="field-error" role="alert"></div>
+          </div>
+          <button id="btn-restaurar" class="btn-secondary" type="button">Restaurar exemplo</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="demo-badge" class="demo-badge">Exemplo ilustrativo — ajuste para os dados do seu veículo e da sua região</div>
+        <div id="resultado-box" aria-live="polite"></div>
+        <p class="privacy-note">Os dados que você digita são calculados nesta página e não são enviados pelo aplicativo.</p>
+      </div>
+    </section>
+
+    <section id="guias" class="section" aria-labelledby="guias-titulo">
+      <h2 id="guias-titulo">Guias práticos de cálculo</h2>
+      <div class="guides-grid">
+        <a class="guide-card" href="/etanol-ou-gasolina-qual-compensa-no-seu-carro/">
+          <strong>Etanol ou gasolina: qual compensa no seu carro?</strong>
+          <span>Compare pelo consumo real em km/L e descubra o preço-limite de equilíbrio do etanol.</span>
+          <span class="guide-cta">Ler guia →</span>
+        </a>
+        <a class="guide-card" href="/como-calcular-custo-de-combustivel-por-km/">
+          <strong>Como calcular o custo de combustível por km</strong>
+          <span>Veja a fórmula com unidades, exemplo auditável e como estimar qualquer distância.</span>
+          <span class="guide-cta">Ler guia →</span>
+        </a>
+        <a class="guide-card" href="/como-calcular-gasto-de-combustivel-em-uma-viagem/">
+          <strong>Como calcular o gasto de combustível de uma viagem</strong>
+          <span>Estime litros e custo total incluindo ida, volta e desvios previstos.</span>
+          <span class="guide-cta">Ler guia →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="limites-titulo">
+      <h2 id="limites-titulo">Como o cálculo funciona e limites</h2>
+      <p class="callout-honest">A comparação divide o preço por litro pelo consumo informado em km/L de cada combustível, sem usar a aproximação genérica dos 70%. O resultado estima somente o gasto de combustível com base nas entradas digitadas e não inclui pedágios, estacionamento, manutenção, desgaste, variação de percurso ou mudanças de preço na estrada. Confirme a compatibilidade do combustível no manual do veículo.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer__inner">
+      <span>Combustível Claro — Cálculo local no navegador</span>
+      <nav class="footer__links" aria-label="Links úteis">
+        <a href="/etanol-ou-gasolina-qual-compensa-no-seu-carro/">Etanol ou gasolina</a>
+        <a href="/como-calcular-custo-de-combustivel-por-km/">Custo por km</a>
+        <a href="/como-calcular-gasto-de-combustivel-em-uma-viagem/">Gasto de viagem</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>
