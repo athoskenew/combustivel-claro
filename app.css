@@ -1,0 +1,9 @@
+/* Combustível Claro 2.0.0 — só o que esta ferramenta tem de próprio; o comum está em kit.css. */
+.fig .s1 { fill: var(--ct-surface); }
+.cmp { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.cmp th { font-weight: 600; text-align: left; color: var(--ct-fg-body); }
+.cmp thead th { text-align: right; color: var(--ct-fg); }
+.cmp th, .cmp td { padding: 9px 0 9px 10px; border-bottom: 1px solid var(--k-line); }
+.cmp th:first-child, .cmp td:first-child { padding-left: 0; }
+.cmp td { text-align: right; font: 600 15px/1.35 var(--ct-font-display); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .cmp, .cmp td { font-size: 14px; } }

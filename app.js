@@ -111,14 +111,6 @@
   }
 
   // Browser runtime
-  var themeBtn = document.getElementById('theme-toggle');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      var cur = document.documentElement.getAttribute('data-ct-theme') === 'dark' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-ct-theme', cur === 'dark' ? 'light' : 'dark');
-    });
-  }
-
   var inputs = {
     gasPreco: document.getElementById('gas-preco'),
     gasCons:  document.getElementById('gas-cons'),
@@ -127,14 +119,6 @@
     dist:     document.getElementById('viagem-dist')
   };
   if (!inputs.gasPreco) return;
-
-  var errs = {
-    gasPreco: document.getElementById('err-gas-preco'),
-    gasCons:  document.getElementById('err-gas-cons'),
-    etPreco:  document.getElementById('err-et-preco'),
-    etCons:   document.getElementById('err-et-cons'),
-    dist:     document.getElementById('err-viagem-dist')
-  };
 
   var demoBadge = document.getElementById('demo-badge');
   var resultBox = document.getElementById('resultado-box');
@@ -155,22 +139,18 @@
       var res = validateField(k, inputs[k].value);
       if (res.ok) {
         vals[k] = res.value;
-        inputs[k].setAttribute('aria-invalid', 'false');
-        errs[k].textContent = '';
+        Kit.error(inputs[k], '');
       } else {
-        inputs[k].setAttribute('aria-invalid', 'true');
-        errs[k].textContent = res.msg;
+        Kit.error(inputs[k], res.msg);
         missing.push(LIMITS[k].label);
       }
     });
 
     if (missing.length > 0) {
       resultBox.innerHTML =
-        '<div class="verdict verdict--error">' +
-          '<span class="verdict__tag">Dados incompletos ou inválidos</span>' +
-          '<p class="verdict__title">Ajuste os campos indicados para calcular</p>' +
-          '<p class="verdict__sub">Falta preencher ou corrigir: ' + missing.join(', ') + '. Resultados anteriores foram limpos.</p>' +
-        '</div>';
+        '<div><p class="ans txt">Ajuste os campos indicados para calcular</p>' +
+        '<p class="ans-note" style="margin-top:8px">Falta preencher ou corrigir: ' + missing.join(', ') + '. Resultados anteriores foram limpos.</p></div>';
+      Kit.show(null);
       return;
     }
 
@@ -189,9 +169,6 @@
       sub = 'Para ' + formatNum(vals.dist, 2) + ' km com os dados informados, a gasolina custa menos que o etanol.';
     }
 
-    var gasPill = r.winner === 'gasolina' ? '<span class="res-box__pill">Mais econômico</span>' : (r.winner === 'tie' ? '<span class="res-box__pill">Empate</span>' : '');
-    var etPill  = r.winner === 'etanol'   ? '<span class="res-box__pill">Mais econômico</span>' : (r.winner === 'tie' ? '<span class="res-box__pill">Empate</span>' : '');
-
     var equilNote = 'Preço-limite do etanol para empatar com a gasolina: <strong>' + formatLimit(r.etLimite) + '</strong>. ';
     if (r.winner === 'etanol') {
       equilNote += 'O valor informado (' + formatBRL(vals.etPreco) + '/L) está abaixo desse limite.';
@@ -201,33 +178,21 @@
       equilNote += 'O valor informado (' + formatBRL(vals.etPreco) + '/L) coincide exatamente com o ponto de equilíbrio.';
     }
 
+    function cols(name, x) {
+      return '<th scope="row">' + name + '</th><td>' + x + '</td>';
+    }
     resultBox.innerHTML =
-      '<div class="verdict">' +
-        '<span class="verdict__tag">' + tag + '</span>' +
-        '<p class="verdict__title">' + title + '</p>' +
-        '<p class="verdict__sub">' + sub + '</p>' +
-      '</div>' +
-      '<div class="compare-cards">' +
-        '<div class="res-box' + (r.winner === 'gasolina' ? ' res-box--winner' : '') + '">' +
-          '<div class="res-box__head"><span class="res-box__name">Gasolina</span>' + gasPill + '</div>' +
-          '<p class="res-box__total">' + formatBRL(r.gas.total) + '</p>' +
-          '<ul class="res-metrics">' +
-            '<li>Litros: <strong>' + formatNum(r.gas.litros, 2) + ' L</strong></li>' +
-            '<li>Por km: <strong>' + formatKmCost(r.gas.km) + '</strong></li>' +
-            '<li>Por 100 km: <strong>' + formatBRL(r.gas.c100) + '</strong></li>' +
-          '</ul>' +
-        '</div>' +
-        '<div class="res-box' + (r.winner === 'etanol' ? ' res-box--winner' : '') + '">' +
-          '<div class="res-box__head"><span class="res-box__name">Etanol</span>' + etPill + '</div>' +
-          '<p class="res-box__total">' + formatBRL(r.et.total) + '</p>' +
-          '<ul class="res-metrics">' +
-            '<li>Litros: <strong>' + formatNum(r.et.litros, 2) + ' L</strong></li>' +
-            '<li>Por km: <strong>' + formatKmCost(r.et.km) + '</strong></li>' +
-            '<li>Por 100 km: <strong>' + formatBRL(r.et.c100) + '</strong></li>' +
-          '</ul>' +
-        '</div>' +
-      '</div>' +
-      '<div class="equil-box">' + equilNote + '</div>';
+      '<div><div class="ans-label">' + tag + '</div>' +
+      '<p class="ans txt" data-peek-value="Resultado">' + title + '</p>' +
+      '<p class="ans-note" style="margin-top:8px">' + sub + '</p></div>' +
+      '<table class="cmp"><thead><tr><td></td><th scope="col">Gasolina</th><th scope="col">Etanol</th></tr></thead><tbody>' +
+        '<tr>' + cols('Na viagem', formatBRL(r.gas.total)) + '<td>' + formatBRL(r.et.total) + '</td></tr>' +
+        '<tr>' + cols('Litros', formatNum(r.gas.litros, 2) + ' L') + '<td>' + formatNum(r.et.litros, 2) + ' L</td></tr>' +
+        '<tr>' + cols('Por km', formatKmCost(r.gas.km)) + '<td>' + formatKmCost(r.et.km) + '</td></tr>' +
+        '<tr>' + cols('Por 100 km', formatBRL(r.gas.c100)) + '<td>' + formatBRL(r.et.c100) + '</td></tr>' +
+      '</tbody></table>' +
+      '<p class="ans-note">' + equilNote + '</p>';
+    Kit.show({ r: r, v: vals });
   }
 
   Object.keys(inputs).forEach(function (k) {
