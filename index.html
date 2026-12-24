@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Combustível Claro — Comparar etanol ou gasolina e gasto de viagem</title>
-  <meta name="description" content="Compare etanol e gasolina pelo consumo real do seu veículo, veja o custo por km e por 100 km e estime os litros e o gasto de uma viagem.">
+  <title>Calculadora de Combustível: Etanol ou Gasolina</title>
+  <meta name="description" content="Compare o custo por km de etanol e gasolina com os preços e consumos do seu carro; estime litros e gasto da viagem. Simulação gratuita no navegador.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Combustível Claro — Comparar etanol ou gasolina e gasto de viagem">
-  <meta property="og:description" content="Informe o preço por litro e o consumo real do seu carro para comparar etanol e gasolina e estimar o gasto de uma viagem.">
+  <meta property="og:title" content="Calculadora de Combustível: Etanol ou Gasolina">
+  <meta property="og:description" content="Compare o custo por km de etanol e gasolina com os preços e consumos do seu carro; estime litros e gasto da viagem. Simulação gratuita no navegador.">
   <meta property="og:url" content="https://ferramentasonline.site/combustivel/">
   <link rel="canonical" href="https://ferramentasonline.site/combustivel/">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
@@ -19,7 +19,7 @@
   <script>(function(){var d=document.documentElement,m;try{m=localStorage.getItem('ct-theme')||localStorage.getItem('porcento-theme')||localStorage.getItem('recibo-theme')}catch(e){}if(m!=='light'&&m!=='dark'){m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.ctThemeMode='auto'}else d.dataset.ctThemeMode=m;d.dataset.ctTheme=m})()</script>
   <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
   <link rel="stylesheet" href="/kit.css?v=2.0.0">
-  <link rel="stylesheet" href="/combustivel/app.css?v=2.0.0">
+  <link rel="stylesheet" href="/combustivel/app.css?v=2.0.1">
   <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
   <script src="/kit.js?v=2.0.0" defer></script>
   <script src="/combustivel/visual.js?v=2.0.0" defer></script>
@@ -44,6 +44,38 @@
   <meta property="og:image:alt" content="Combustível Claro — ferramenta online gratuita em ferramentasonline.site/combustivel/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ferramentasonline.site/combustivel/og-cover.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como comparar etanol e gasolina pelo custo por quilômetro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divida o preço por litro de cada combustível pelo consumo correspondente em km/L. O menor custo por km indica a opção mais barata com os valores informados; a comparação não usa uma regra fixa de 70% nem considera fatores além de preço e consumo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como estimar o combustível necessário para uma viagem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divida a distância total pelo consumo médio informado em km/L para estimar os litros. Multiplique os litros pelo preço por litro para estimar o gasto. O resultado não inclui pedágios, estacionamento ou outros custos da viagem."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A ferramenta mostra os preços atuais dos postos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Informe os preços e o consumo do veículo; a calculadora não consulta postos nem atualiza valores de mercado. Os números preenchidos inicialmente são apenas um exemplo e devem ser trocados pelos seus dados."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -82,6 +114,14 @@
 </section>
 <section class="sec" aria-labelledby="limites-titulo"><h2 id="limites-titulo">Como o cálculo funciona e limites</h2>
 <p>A comparação divide o preço por litro pelo consumo informado em km/L de cada combustível, sem usar a aproximação genérica dos 70%. O resultado estima somente o gasto de combustível com base nas entradas digitadas e não inclui pedágios, estacionamento, manutenção, desgaste, variação de percurso ou mudanças de preço na estrada. Confirme a compatibilidade do combustível no manual do veículo.</p></section><section class="sec no-print" id="guias" aria-labelledby="guias-t"><h2 id="guias-t">Guias práticos de cálculo</h2><div class="guides"><a href="/combustivel/etanol-ou-gasolina-qual-compensa-no-seu-carro/"><strong>Etanol ou gasolina: qual compensa no seu carro?</strong><span>Compare pelo consumo real em km/L e descubra o preço-limite de equilíbrio do etanol.</span></a><a href="/combustivel/como-calcular-custo-de-combustivel-por-km/"><strong>Como calcular o custo de combustível por km</strong><span>Veja a fórmula com unidades, exemplo auditável e como estimar qualquer distância.</span></a><a href="/combustivel/como-calcular-gasto-de-combustivel-em-uma-viagem/"><strong>Como calcular o gasto de combustível de uma viagem</strong><span>Estime litros e custo total incluindo ida, volta e desvios previstos.</span></a><a href="/combustivel/como-calcular-consumo-medio-do-carro-km-por-litro/"><strong>Como calcular o consumo médio do carro (km/L) na prática</strong><span>Meça o consumo real pelo método do tanque cheio e use o resultado na calculadora.</span></a></div></section>
+<section class="sec kc-faq no-print" id="faq" aria-labelledby="faq-t">
+  <h2 id="faq-t">Perguntas frequentes sobre etanol ou gasolina</h2>
+  <div class="kc-faq-list">
+    <details><summary>Como comparar etanol e gasolina pelo custo por quilômetro?</summary><p>Divida o preço por litro de cada combustível pelo consumo correspondente em km/L. O menor custo por km indica a opção mais barata com os valores informados; a comparação não usa uma regra fixa de 70% nem considera fatores além de preço e consumo.</p></details>
+    <details><summary>Como estimar o combustível necessário para uma viagem?</summary><p>Divida a distância total pelo consumo médio informado em km/L para estimar os litros. Multiplique os litros pelo preço por litro para estimar o gasto. O resultado não inclui pedágios, estacionamento ou outros custos da viagem.</p></details>
+    <details><summary>A ferramenta mostra os preços atuais dos postos?</summary><p>Não. Informe os preços e o consumo do veículo; a calculadora não consulta postos nem atualiza valores de mercado. Os números preenchidos inicialmente são apenas um exemplo e devem ser trocados pelos seus dados.</p></details>
+  </div>
+</section>
 </main>
 <footer class="bottom no-print"><div class="wrap"><section aria-label="Mais ferramentas do dia a dia"><h2>Mais ferramentas do dia a dia</h2><nav class="more" aria-label="Ferramentas relacionadas"><a href="https://ferramentasonline.site/energia/"><span class="mark" data-kit="energia" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg></span>Calculadora de Energia</a><a href="https://ferramentasonline.site/porcento/"><span class="mark" data-kit="porcento" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18"/><circle cx="7" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Porcento</a><a class="all" href="https://ferramentasonline.site/">Ver todas as ferramentas</a></nav></section><div class="fine"><span>Combustível Claro — Cálculo local no navegador</span><nav aria-label="Links úteis"><a href="/combustivel/etanol-ou-gasolina-qual-compensa-no-seu-carro/">Etanol ou gasolina</a><a href="/combustivel/como-calcular-custo-de-combustivel-por-km/">Custo por km</a><a href="/combustivel/como-calcular-gasto-de-combustivel-em-uma-viagem/">Gasto de viagem</a><a href="/combustivel/como-calcular-consumo-medio-do-carro-km-por-litro/">Consumo médio (km/L)</a></nav></div></div></footer>
 </body>
